@@ -1,0 +1,11 @@
+<section *ngIf="trip; else missingTrip">
+  <h1>{{ trip.name }}</h1>
+  <p>{{ trip.description }}</p>
+  <p><strong>Date:</strong> {{ trip.date }}</p>
+</section>
+
+<ng-template #missingTrip>
+  <h1>Trip not found</h1>
+</ng-template>
+
+<a routerLink="/trips">Back to trips</a>
