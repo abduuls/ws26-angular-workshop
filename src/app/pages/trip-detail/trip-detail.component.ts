@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Trip, TRIPS } from '../../trips';
+import { Trip } from '../../trips';
+import { TripService } from '../../trip.service';
 
 @Component({
   selector: 'app-trip-detail',
@@ -10,8 +11,8 @@ import { Trip, TRIPS } from '../../trips';
 export class TripDetailComponent {
   trip: Trip | undefined;
 
-  constructor(route: ActivatedRoute) {
+  constructor(route: ActivatedRoute, tripService: TripService) {
     const id = Number(route.snapshot.paramMap.get('id'));
-    this.trip = TRIPS.find(candidate => candidate.id === id);
+    this.trip = tripService.getTrip(id);
   }
 }
