@@ -2,6 +2,7 @@
   "compileOnSave": false,
   "compilerOptions": {
     "outDir": "./out-tsc/app",
+    "rootDir": "./src",
     "sourceMap": true,
     "declaration": false,
     "module": "esnext",
