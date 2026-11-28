@@ -5,7 +5,7 @@
     <a [routerLink]="['/trips', trip.id]">{{ trip.name }}</a>
     <span> | {{ trip.description }} | </span>
     <button type="button" (click)="showDate(trip.date)">Show date</button>
-      <button type="button" (click)="deleteTrip(trip.id)">Delete</button>
+          <button type="button" class="danger" (click)="deleteTrip(trip.id)">Delete</button>
   </li>
 </ul>
 

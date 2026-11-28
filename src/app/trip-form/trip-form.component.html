@@ -3,21 +3,25 @@
 <form #tripForm="ngForm" (ngSubmit)="save()">
   <p>
     <label>Name<br>
-      <input type="text" name="name" [(ngModel)]="name" required>
+      <input type="text" name="name" [(ngModel)]="name" required #nameField="ngModel">
     </label>
   </p>
+  <p class="error" *ngIf="nameField.touched && nameField.errors?.required">Please enter a name.</p>
 
   <p>
     <label>Description<br>
-      <textarea name="description" [(ngModel)]="description" required></textarea>
+      <textarea name="description" [(ngModel)]="description" required #descField="ngModel"></textarea>
     </label>
   </p>
+  <p class="error" *ngIf="descField.touched && descField.errors?.required">Please enter a description.</p>
 
   <p>
     <label>Date<br>
-      <input type="date" name="date" [(ngModel)]="date" required>
+      <input type="date" name="date" [(ngModel)]="date" required appNotFutureDate #dateField="ngModel">
     </label>
   </p>
+  <p class="error" *ngIf="dateField.touched && dateField.errors?.required">Please pick a date.</p>
+  <p class="error" *ngIf="dateField.errors?.futureDate">The date can't be in the future.</p>
 
   <button type="submit" [disabled]="tripForm.invalid">Save trip</button>
 </form>

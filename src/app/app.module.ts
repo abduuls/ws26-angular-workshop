@@ -8,7 +8,7 @@ import { TripDetailComponent } from './pages/trip-detail/trip-detail.component';
 import { TripOverviewComponent } from './pages/trip-overview/trip-overview.component';
 import { TripFormComponent } from './trip-form/trip-form.component';
 import { FormsModule } from '@angular/forms';
-
+import { NotFutureDateDirective } from './not-future-date.directive';
 
 @NgModule({
   declarations: [
@@ -16,7 +16,8 @@ import { FormsModule } from '@angular/forms';
     TripListComponent,
     TripDetailComponent,
     TripOverviewComponent,
-    TripFormComponent
+    TripFormComponent,
+      NotFutureDateDirective
   ],
   imports: [
     BrowserModule,
