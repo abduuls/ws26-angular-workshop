@@ -6,16 +6,21 @@ import { APP_ROUTES } from './app.routes';
 import { TripListComponent } from './components/trip-list/trip-list.component';
 import { TripDetailComponent } from './pages/trip-detail/trip-detail.component';
 import { TripOverviewComponent } from './pages/trip-overview/trip-overview.component';
+import { TripFormComponent } from './trip-form/trip-form.component';
+import { FormsModule } from '@angular/forms';
+
 
 @NgModule({
   declarations: [
     AppComponent,
     TripListComponent,
     TripDetailComponent,
-    TripOverviewComponent
+    TripOverviewComponent,
+    TripFormComponent
   ],
   imports: [
     BrowserModule,
+    FormsModule,
     RouterModule.forRoot(APP_ROUTES)
   ],
   providers: [],

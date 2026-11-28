@@ -20,4 +20,9 @@ export class TripListComponent implements OnInit {
   showDate(date: string): void {
     this.selectedDate = date;
   }
+
+  deleteTrip(id: number): void {
+    this.tripService.deleteTrip(id);
+    this.trips = this.tripService.getTrips();
+  }
 }

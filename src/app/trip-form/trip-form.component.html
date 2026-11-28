@@ -1,1 +1,25 @@
 <h1>New Trip</h1>
+
+<form #tripForm="ngForm" (ngSubmit)="save()">
+  <p>
+    <label>Name<br>
+      <input type="text" name="name" [(ngModel)]="name" required>
+    </label>
+  </p>
+
+  <p>
+    <label>Description<br>
+      <textarea name="description" [(ngModel)]="description" required></textarea>
+    </label>
+  </p>
+
+  <p>
+    <label>Date<br>
+      <input type="date" name="date" [(ngModel)]="date" required>
+    </label>
+  </p>
+
+  <button type="submit" [disabled]="tripForm.invalid">Save trip</button>
+</form>
+
+<a routerLink="/trips">Back to trips</a>
